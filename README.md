@@ -1,3 +1,5 @@
+# Crowd-v1.6 benchmarks
+![Image](https://raw.githubusercontent.com/Crowd-GPT/CrowdGPT-Research/refs/heads/main/benchv16.webp)
 # Crowd-v1.5 benchmarks
 ![Image](https://raw.githubusercontent.com/Crowd-GPT/CrowdGPT-Research/refs/heads/main/benchs.webp)
 

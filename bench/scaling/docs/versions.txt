@@ -1,0 +1,9 @@
+torch==2.14.1+cu132
+torchao==0.18.0
+tokenizers==0.23.3
+transformers==5.27.1
+zstandard==0.26.0
+numpy==2.5.5
+matplotlib==3.11.2
+safetensors==0.8.0
+reportlab==5.1.3

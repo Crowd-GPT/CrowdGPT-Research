@@ -1,0 +1,23 @@
+{
+  "run_id": null,
+  "git_revision": null,
+  "environment": null,
+  "model": null,
+  "tokenizer_hash": null,
+  "train_manifest": null,
+  "validation_manifest": null,
+  "seed": null,
+  "data_seed": null,
+  "global_tokens": null,
+  "microbatch": null,
+  "world_size": null,
+  "rate_trace": null,
+  "target_tokens": null,
+  "schedule_horizon": null,
+  "peak_lr": null,
+  "optimizer": null,
+  "density": null,
+  "refresh_interval": null,
+  "verifier_policy": null,
+  "loss_target": null
+}

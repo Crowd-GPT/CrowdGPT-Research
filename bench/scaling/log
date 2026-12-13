@@ -1,0 +1,22 @@
+W1213 13:20:17.578000 2725 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1213 13:20:17.615000 2725 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+0 muon 16 sync-16 8
+0 muon 16 sync-8.8 8
+0 muon 32 sync-16.16 8
+0 muon 16 sync-4.4.4.4 8
+0 muon 64 sync-16.16.16.16 8
+0 muon 16 sync-2.2.2.2.2.2.2.2 8
+0 muon 128 sync-16.16.16.16.16.16.16.16 8
+0 muon 16 sync-1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1 8
+0 muon 128 sync-8.8.8.8.8.8.8.8.8.8.8.8.8.8.8.8 8
+0 muon 256 sync-16.16.16.16.16.16.16.16.16.16.16.16.16.16.16.16 8
+1 muon 16 sync-16 8
+1 muon 16 sync-8.8 8
+1 muon 32 sync-16.16 8
+1 muon 16 sync-4.4.4.4 8
+1 muon 64 sync-16.16.16.16 8
+1 muon 16 sync-2.2.2.2.2.2.2.2 8
+1 muon 128 sync-16.16.16.16.16.16.16.16 8
+1 muon 16 sync-1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1 8
+1 muon 128 sync-8.8.8.8.8.8.8.8.8.8.8.8.8.8.8.8 8
+1 muon 256 sync-16.16.16.16.16.16.16.16.16.16.16.16.16.16.16.16 8

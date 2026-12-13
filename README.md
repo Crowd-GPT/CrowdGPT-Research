@@ -7,4 +7,5 @@
 # CrowdGPT-Research
 Experimental changes to the CrowdGPT project
 
-Research coming soon.
+# Research projects for future iterations of CrowdGPT
+https://huggingface.co/seneca-lm/SENECA-mini-preview

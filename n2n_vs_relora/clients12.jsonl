@@ -1,0 +1,26 @@
+{"policy": "shared", "seed": 17, "clients": 1, "trained": 1827072, "tokens": 65536, "start": 5.077823638916016, "end": 5.078822135925293, "seconds": 2.051846268121153}
+{"policy": "shared", "seed": 17, "clients": 2, "trained": 1827072, "tokens": 131072, "start": 5.077823638916016, "end": 5.07242488861084, "seconds": 2.5784545792266726}
+{"policy": "shared", "seed": 17, "clients": 4, "trained": 1827072, "tokens": 262144, "start": 5.077823638916016, "end": 5.0704026222229, "seconds": 3.61603499436751}
+{"policy": "shared", "seed": 17, "clients": 8, "trained": 1827072, "tokens": 524288, "start": 5.077823638916016, "end": 5.0690741539001465, "seconds": 5.713220602832735}
+{"policy": "shared", "seed": 17, "clients": 16, "trained": 1827072, "tokens": 1048576, "start": 5.077823638916016, "end": 5.069966793060303, "seconds": 9.960043949075043}
+{"policy": "shared", "seed": 17, "clients": 32, "trained": 1827072, "tokens": 2097152, "start": 5.077823638916016, "end": 5.069303512573242, "seconds": 18.45372684672475}
+{"policy": "independent", "seed": 17, "clients": 1, "trained": 1827072, "tokens": 65536, "start": 5.077823638916016, "end": 5.078822135925293, "seconds": 0.5296279760077596}
+{"policy": "audit", "seed": 17, "exact": true, "max_error": 0.0, "altered_rejected": true, "finite": true}
+{"policy": "independent", "seed": 17, "clients": 2, "trained": 1827072, "tokens": 131072, "start": 5.077823638916016, "end": 5.072264671325684, "seconds": 1.0514873443171382}
+{"policy": "independent", "seed": 17, "clients": 4, "trained": 1827072, "tokens": 262144, "start": 5.077823638916016, "end": 5.070274353027344, "seconds": 2.092323984950781}
+{"policy": "independent", "seed": 17, "clients": 8, "trained": 1827072, "tokens": 524288, "start": 5.077823638916016, "end": 5.068920135498047, "seconds": 4.385263970587403}
+{"policy": "independent", "seed": 17, "clients": 16, "trained": 1827072, "tokens": 1048576, "start": 5.077823638916016, "end": 5.069892883300781, "seconds": 8.69412361830473}
+{"policy": "independent", "seed": 17, "clients": 32, "trained": 1827072, "tokens": 2097152, "start": 5.077823638916016, "end": 5.069214820861816, "seconds": 17.103551984764636}
+{"policy": "shared", "seed": 42, "clients": 1, "trained": 1827072, "tokens": 65536, "start": 5.066492080688477, "end": 5.068244457244873, "seconds": 0.5268489331938326}
+{"policy": "shared", "seed": 42, "clients": 2, "trained": 1827072, "tokens": 131072, "start": 5.066492080688477, "end": 5.062682151794434, "seconds": 1.007605551276356}
+{"policy": "shared", "seed": 42, "clients": 4, "trained": 1827072, "tokens": 262144, "start": 5.066492080688477, "end": 5.060466766357422, "seconds": 1.9846745100803673}
+{"policy": "shared", "seed": 42, "clients": 8, "trained": 1827072, "tokens": 524288, "start": 5.066492080688477, "end": 5.059163570404053, "seconds": 4.008617081679404}
+{"policy": "shared", "seed": 42, "clients": 16, "trained": 1827072, "tokens": 1048576, "start": 5.066492080688477, "end": 5.059675216674805, "seconds": 8.20415932731703}
+{"policy": "shared", "seed": 42, "clients": 32, "trained": 1827072, "tokens": 2097152, "start": 5.066492080688477, "end": 5.059080123901367, "seconds": 16.341175254434347}
+{"policy": "independent", "seed": 42, "clients": 1, "trained": 1827072, "tokens": 65536, "start": 5.066492080688477, "end": 5.068244457244873, "seconds": 0.5184066607616842}
+{"policy": "audit", "seed": 42, "exact": true, "max_error": 0.0, "altered_rejected": true, "finite": true}
+{"policy": "independent", "seed": 42, "clients": 2, "trained": 1827072, "tokens": 131072, "start": 5.066492080688477, "end": 5.062735557556152, "seconds": 1.0441606878302991}
+{"policy": "independent", "seed": 42, "clients": 4, "trained": 1827072, "tokens": 262144, "start": 5.066492080688477, "end": 5.060528755187988, "seconds": 2.1020936435088515}
+{"policy": "independent", "seed": 42, "clients": 8, "trained": 1827072, "tokens": 524288, "start": 5.066492080688477, "end": 5.059202194213867, "seconds": 4.176481429487467}
+{"policy": "independent", "seed": 42, "clients": 16, "trained": 1827072, "tokens": 1048576, "start": 5.066492080688477, "end": 5.059683799743652, "seconds": 8.423653594683856}
+{"policy": "independent", "seed": 42, "clients": 32, "trained": 1827072, "tokens": 2097152, "start": 5.066492080688477, "end": 5.059075355529785, "seconds": 17.20767547050491}

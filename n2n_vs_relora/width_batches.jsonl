@@ -1,0 +1,8 @@
+{"mode": "width", "batch": 512, "steps": 512, "start": 6.266716957092285, "end": 6.244836807250977}
+{"mode": "width", "batch": 2048, "steps": 128, "start": 6.266716957092285, "end": 6.2566609382629395}
+{"mode": "width", "batch": 8192, "steps": 32, "start": 6.266716957092285, "end": 6.262626647949219}
+{"mode": "width", "batch": 16384, "steps": 16, "start": 6.266716957092285, "end": 6.263711452484131}
+{"mode": "embed_lora", "batch": 512, "steps": 512, "start": 5.987378120422363, "end": 5.960244178771973}
+{"mode": "embed_lora", "batch": 2048, "steps": 128, "start": 5.987378120422363, "end": 5.9612932205200195}
+{"mode": "embed_lora", "batch": 8192, "steps": 32, "start": 5.987378120422363, "end": 5.977538585662842}
+{"mode": "embed_lora", "batch": 16384, "steps": 16, "start": 5.987378120422363, "end": 5.981113433837891}

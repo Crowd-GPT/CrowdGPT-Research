@@ -1,0 +1,4 @@
+*.parquet
+*.bin
+*.pt
+__pycache__/

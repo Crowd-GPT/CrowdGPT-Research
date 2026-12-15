@@ -1,5 +1,9 @@
 # Global batch scaling
 
+See [stale gradient policies](STALE.md) for paired rejection and decay results.
+See the [asynchronous training smoke test and roadmap](ASYNC.md) for variable contributions and delayed gradients.
+See the [gradient error feedback experiment](EF_ABLATION.md) for paired FP8 and NVFP4 results.
+
 Run from this directory. With the FineWeb-Edu parquet in the parent README, regenerate train.npy and val.npy using fineweb_prepare.py, then run python train_scaling.py and python analyze.py. The training script overwrites trace.csv.
 
 Each seed (0, 1) uses the same initial weights and 3,072 shuffled 256-token windows across configurations. Each subsequent epoch reshuffles this subset. Validation uses 768 separate windows. We evaluate the decoded worker model every 12 updates and every 65,536 tokens through epoch one. No optimizer reset between epochs. Fixed 4096, linear 4096N and capped min(4096N,32768) share runs where identical. Each logical worker takes an equal share on the latest snapshot. Muon 0.02 and AdamW 0.001, clip 1, sparse NVFP4 top 8/16 upload with feedback and dense NVFP4 delta download follow edu_lag.py. No LR tuning.

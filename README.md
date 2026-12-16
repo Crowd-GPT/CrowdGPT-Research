@@ -7,8 +7,7 @@
 ![Image](https://raw.githubusercontent.com/Crowd-GPT/CrowdGPT-Research/refs/heads/main/images/benchv15.webp)
 # Crowd-v1 benchmarks
 ![Image](https://raw.githubusercontent.com/Crowd-GPT/CrowdGPT-Research/refs/heads/main/images/benchv1.png)
-# Research projects for future iterations of CrowdGPT
-https://huggingface.co/seneca-lm/SENECA-mini-preview
+
 #
 The current 12M pretraining study asks how many communication rounds and uploaded bytes a distributed method needs to reach a shared validation loss from random initialization. Synchronous large-batch AdamW is the common baseline for independent comparisons. DiLoCo is included in the direct comparison of training methods. Worker-count comparisons use a fixed round budget and record the tokens processed.
 
@@ -18,3 +17,12 @@ The current 12M pretraining study asks how many communication rounds and uploade
 - [Earlier 12M pretraining results](n2n_vs_relora/PRETRAIN12.md)
 - [3B pretraining proposal](proposal/mechuchuchu_proposal_v2.md)
 - [Checkpoint-based experiment archive](n2n_vs_relora/archive/checkpoint-based/README.md)
+
+
+# Research projects for future iterations of CrowdGPT
+https://huggingface.co/seneca-lm/SENECA-mini-preview
+
+**RUST backend of CrowdGPT:** https://github.com/gbarletta/CrowdGPT
+
+# Resources
+https://github.com/drluc1/CrowdGPT-Dataset-Builder

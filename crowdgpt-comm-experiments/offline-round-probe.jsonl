@@ -1,0 +1,12 @@
+{"seed": 17, "scenario": "equal", "codec": "fp32", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.077936172485352, "val": 5.055536270141602}
+{"seed": 17, "scenario": "equal", "codec": "int8", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.077936172485352, "val": 5.055564880371094}
+{"seed": 17, "scenario": "equal", "codec": "e4m3", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.077936172485352, "val": 5.055568695068359}
+{"seed": 17, "scenario": "equal", "codec": "e5m2", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.077936172485352, "val": 5.055578231811523}
+{"seed": 17, "scenario": "adaptive-2x", "codec": "fp32", "worker_steps": [85, 43], "tokens": 262144, "initial": 5.077936172485352, "val": 5.054286003112793}
+{"seed": 17, "scenario": "adaptive-4x", "codec": "fp32", "worker_steps": [102, 26], "tokens": 262144, "initial": 5.077936172485352, "val": 5.050897598266602}
+{"seed": 42, "scenario": "equal", "codec": "fp32", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.066474437713623, "val": 5.046358108520508}
+{"seed": 42, "scenario": "equal", "codec": "int8", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.066474437713623, "val": 5.04639196395874}
+{"seed": 42, "scenario": "equal", "codec": "e4m3", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.066474437713623, "val": 5.046354293823242}
+{"seed": 42, "scenario": "equal", "codec": "e5m2", "worker_steps": [64, 64], "tokens": 262144, "initial": 5.066474437713623, "val": 5.046335220336914}
+{"seed": 42, "scenario": "adaptive-2x", "codec": "fp32", "worker_steps": [85, 43], "tokens": 262144, "initial": 5.066474437713623, "val": 5.0450639724731445}
+{"seed": 42, "scenario": "adaptive-4x", "codec": "fp32", "worker_steps": [102, 26], "tokens": 262144, "initial": 5.066474437713623, "val": 5.041858673095703}

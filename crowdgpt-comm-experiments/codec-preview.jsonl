@@ -1,0 +1,2 @@
+{"file": "delta-17-local-16.pt", "elements": 1827072, "fp32": 7308288, "bf16": 3654144, "bf16_zstd": 2844667, "int8_zstd": 1831226, "int8_encode_seconds": 0.04234362200031683, "int8_rel_l2": 0.00451764976605773, "int8_max_abs": 4.0512531995773315e-06}
+{"file": "delta-17-local-4.pt", "elements": 1827072, "fp32": 7308288, "bf16": 3654144, "bf16_zstd": 2685559, "int8_zstd": 1774743, "int8_encode_seconds": 0.042222801000207255, "int8_rel_l2": 0.004389943554997444, "int8_max_abs": 3.7848949432373047e-06}

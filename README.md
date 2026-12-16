@@ -9,3 +9,8 @@ Experimental changes to the CrowdGPT project
 
 # Research projects for future iterations of CrowdGPT
 https://huggingface.co/seneca-lm/SENECA-mini-preview
+
+**RUST backend of CrowdGPT:** https://github.com/gbarletta/CrowdGPT
+
+# Resources
+https://github.com/drluc1/CrowdGPT-Dataset-Builder

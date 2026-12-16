@@ -1,6 +1,6 @@
 # Gradient noise estimates after 2,560 updates
 
-This measures the eight final checkpoints from [the 12M run](LONG12.md). Each model sees the same 524,288 previously unused training targets starting at offset 10,485,760. We shuffle intact 128-target sequences with seed 919, partition into four disjoint groups and compute 64 FP32 gradients of 2,048 targets per group. No parameter updates, clipping or weight decay enter the estimates.
+This measures the eight final checkpoints from [the 12M run](../../../LONG12.md). Each model sees the same 524,288 previously unused training targets starting at offset 10,485,760. We shuffle intact 128-target sequences with seed 919, partition into four disjoint groups and compute 64 FP32 gradients of 2,048 targets per group. No parameter updates, clipping or weight decay enter the estimates.
 
 Full uses all parameters. Rotate uses blocks 3 and 4 (zero-based next pair for stage 41), all vectors and embeddings. Fixed-A trains dense embeddings and B factors with frozen A. ReLoRA adapts all matrices. Both adapter methods start from merged weights, sampling fresh A per group with seeds 1100–1103. At zero B, the gradient of trainable A is zero. These measurements describe restart, not the middle of a cycle.
 

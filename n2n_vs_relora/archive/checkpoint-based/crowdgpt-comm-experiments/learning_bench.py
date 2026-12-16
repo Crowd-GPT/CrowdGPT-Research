@@ -7,7 +7,7 @@ import torch
 from torch.nn.utils import parameters_to_vector, vector_to_parameters
 
 from pilot12 import GPT, data
-from variants12 import setup, trainable
+from fixed_a12 import setup, trainable
 
 WORKERS = 2
 WORKER_TOKENS = 2048

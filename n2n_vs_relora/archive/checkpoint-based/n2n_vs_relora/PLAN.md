@@ -2,8 +2,8 @@
 
 ## Evidence so far
 
-* [Growth](REPORT.md), [cold starts](COLD_START.md) and [embedding adapters](WIDTH_REPORT.md) cover the small-model comparisons.
-* [12M pilot](PILOT12.md) and [10.49M-target continuation baseline](LONG12.md) motivated Fixed-A. [CBS estimates](CBS12.md) and [projection variants](VARIANTS12.md) are gradient proxies.
+* [Growth](../../../REPORT.md), [cold starts](../../../COLD_START.md) and [embedding adapters](../../../WIDTH_REPORT.md) cover the small-model comparisons.
+* [12M pilot](../../../PILOT12.md) and [10.49M-target training run](../../../LONG12.md) motivated Fixed-A. [CBS estimates](CBS12.md) and [projection variants](VARIANTS12.md) are gradient proxies.
 * [Client simulation](CLIENTS12.md) covers independent projections and same-device replay. Local averaging showed diminishing returns around eight clients in a single round.
 * [Synchronous scaling](SCALING.md) measured 584 versus 19.5 mean steps to reduce loss by 0.08 with 1 versus 32 workers. The endpoint exponent was 0.981. This is a single-GPU simulation with no network timing.
 

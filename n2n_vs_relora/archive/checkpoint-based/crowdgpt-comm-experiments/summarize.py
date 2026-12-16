@@ -200,7 +200,7 @@ def report():
 
     print("\n## Raw data and reproduction")
     print("\nRun `python3 summarize.py` from this directory to regenerate the report from the included JSONL measurements. "
-          "To rerun training, place the FineWeb-Edu shard referenced by [prepare.py](../n2n_vs_relora/prepare.py) here as `data.parquet`. "
+          "To rerun training, place the FineWeb-Edu shard referenced by [prepare.py](../../../prepare.py) here as `data.parquet`. "
           "The runner uses the repository tokenizer and generates the token binaries and initial checkpoints. "
           "On the original host these inputs and the saved tensor deltas are available in `/root/crowdgpt-comm-experiments/`. "
           "Set `PYTHON` to the Python interpreter with the benchmark dependencies when invoking the shell runners.")

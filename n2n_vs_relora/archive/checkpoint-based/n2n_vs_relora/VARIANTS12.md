@@ -1,6 +1,6 @@
 # Fixed-A variants at a shared 12M checkpoint
 
-Each seed starts from its own [10.49M-target Fixed-A checkpoint](LONG12.md). All alternatives use that same starting point within a seed, including the dense control. Starting PPL is 159.52. Training continues on 1,048,576 new targets from FineWeb-Edu shard rows 8192–10239 using the existing tokenizer. Validation uses the same 65,536 held-out targets. The pilot compares continuation recipes, not training from scratch.
+Each seed starts from its own [10.49M-target Fixed-A checkpoint](../../../LONG12.md). All alternatives use that same starting point within a seed, including the dense control. Starting PPL is 159.52. Training continues on 1,048,576 new targets from FineWeb-Edu shard rows 8192–10239 using the existing tokenizer. Validation uses the same 65,536 held-out targets. The pilot compares continuation recipes, not training from scratch.
 
 ## Update rules
 

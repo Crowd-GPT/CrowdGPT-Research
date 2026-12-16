@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-experiment_repo=$(realpath ../n2n_vs_relora)
+experiment_repo=$(realpath ../../..)
 mps_dir=$(mktemp -d /tmp/crowd-mps.XXXXXX)
 export CUDA_MPS_PIPE_DIRECTORY="$mps_dir/pipe"
 export CUDA_MPS_LOG_DIRECTORY="$mps_dir/log"

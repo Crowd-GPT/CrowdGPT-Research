@@ -14,7 +14,7 @@ with Path("data.parquet").open("rb") as source:
 parquet = pq.ParquetFile("data.parquet")
 batch = next(parquet.iter_batches(batch_size=10240, columns=["text"]))
 docs = batch.column(0).to_pylist()
-tokenizer_path = Path(__file__).resolve().parents[1] / "n2n_vs_relora" / "tokenizer.json"
+tokenizer_path = Path(__file__).resolve().parents[3] / "tokenizer.json"
 tokenizer = Tokenizer.from_file(str(tokenizer_path))
 for name, window in (("val", docs[:256]), ("train", docs[256:8192]), ("more12", docs[8192:])):
     path = Path(f"{name}.bin")

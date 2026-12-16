@@ -2,7 +2,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 trap 'rc=$?; printf "%s\n" "$rc" > training.exit' EXIT
-export PYTHONPATH="$PWD/../n2n_vs_relora${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/../../..${PYTHONPATH:+:$PYTHONPATH}"
 python=${PYTHON:-python3}
 if [[ $# -gt 0 ]]; then
     while ps -p "$1" -o stat= | awk '$1 !~ /^Z/ {found=1} END {exit !found}'; do

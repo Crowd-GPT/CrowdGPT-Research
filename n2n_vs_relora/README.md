@@ -1,5 +1,7 @@
 # Frozen FFN growth vs repeated ReLoRA on FineWeb-Edu
 
+See the [12M from-scratch comparison](PRETRAIN12.md) for the current study of communication rounds, validation loss and upload volume.
+
 Run from this directory on CUDA with PyTorch, NumPy, PyArrow, tokenizers and curl.
 
     python prepare.py
@@ -48,4 +50,4 @@ The [cold-start control](COLD_START.md) retains the original fixed-width archite
 
 The [12M pilot](PILOT12.md) compares full training, adapter variants and selective block training with [per-stage counts and measurements](stages12.csv).
 
-See the [research handoff and next experiments](PLAN.md) for the report index, latest scaling results and pending work.
+See the [checkpoint-based archive](archive/checkpoint-based/README.md) for experiments that start from the trained 12M models.

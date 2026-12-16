@@ -137,7 +137,7 @@ We divided the same token budget into different worker assignments on one GPU, t
 
 ## Raw data and reproduction
 
-Run `python3 summarize.py` from this directory to regenerate the report from the included JSONL measurements. To rerun training, place the FineWeb-Edu shard referenced by [prepare.py](../n2n_vs_relora/prepare.py) here as `data.parquet`. The runner uses the repository tokenizer and generates the token binaries and initial checkpoints. On the original host these inputs and the saved tensor deltas are available in `/root/crowdgpt-comm-experiments/`. Set `PYTHON` to the Python interpreter with the benchmark dependencies when invoking the shell runners.
+Run `python3 summarize.py` from this directory to regenerate the report from the included JSONL measurements. To rerun training, place the FineWeb-Edu shard referenced by [prepare.py](../../../prepare.py) here as `data.parquet`. The runner uses the repository tokenizer and generates the token binaries and initial checkpoints. On the original host these inputs and the saved tensor deltas are available in `/root/crowdgpt-comm-experiments/`. Set `PYTHON` to the Python interpreter with the benchmark dependencies when invoking the shell runners.
 
 - `network-small.jsonl`, `network-e8.jsonl`, `network-shared.jsonl`, `network-7b.jsonl`, `network-codec.jsonl`, `docker-training.jsonl`, `learning.jsonl`, `codec.jsonl`, `codec-compare.jsonl`, `offline-round-probe.jsonl`
 - `prepare_inputs.py` uses the repository tokenizer and the FineWeb-Edu shard verified against the repository’s SHA-256 digest. Regenerating the Fixed-A checkpoints on the RTX 3060 yielded final validation losses of 5.07786 and 5.06652 for seeds 17 and 42, respectively. See `checkpoint-sha256.txt` for the checkpoint digests.

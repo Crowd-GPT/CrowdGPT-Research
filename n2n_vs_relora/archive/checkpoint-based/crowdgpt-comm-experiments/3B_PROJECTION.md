@@ -78,5 +78,5 @@ Raw measurements and code are in [embedding-svd-probe.jsonl](embedding-svd-probe
 ## Sources
 
 - [Fixed-A experiment results](REPORT.md)
-- [SENECA-X Technical Report, Figure 8](../CrowdGPT-Research/CrowdGPT_v1.7_v2_SENECA-X_Technical_Report_v3.pdf#page=8)
-- [Fixed-A research plan](../CrowdGPT-Research/n2n_vs_relora/PLAN.md)
+- [SENECA-X Technical Report, Figure 8](../../../../CrowdGPT_v1.7_v2_SENECA-X_Technical_Report_v3.pdf#page=8)
+- [Fixed-A research plan](../n2n_vs_relora/PLAN.md)

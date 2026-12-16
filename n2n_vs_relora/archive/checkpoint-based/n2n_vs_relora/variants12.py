@@ -1,32 +1,9 @@
-import math,time,json,copy,sys
+import math,time,json,sys
 import torch,numpy as np
+from fixed_a12 import setup,trainable
 from pilot12 import GPT,Linear,T,data
-from torch import nn
 
 modes=['r32','r64','r128','r256','orth32','mixed','shared','independent','full']
-def setup(base,mode,stage,seed):
-    models=[]
-    for client in range(2 if mode in ('shared','independent') else 1):
-        m=copy.deepcopy(base)
-        torch.manual_seed(seed+stage*10+(client if mode=='independent' else 0))
-        rank=int(mode[1:]) if mode.startswith('r') else 32
-        for i,block in enumerate(m.blocks[:7]):
-            if mode=='full' or (mode=='mixed' and i in ((3+2*stage)%7,(4+2*stage)%7)): continue
-            for layer in block.modules():
-                if isinstance(layer,Linear):
-                    layer.kind='fixed'
-                    layer.w.requires_grad_(False)
-                    r,c=layer.w.shape
-                    a=torch.randn(rank,c,device='cuda')/math.sqrt(c)
-                    if mode=='orth32': a=torch.linalg.qr(a.T,mode='reduced').Q.T.contiguous()
-                    layer.a=nn.Parameter(a,requires_grad=False)
-                    layer.b=nn.Parameter(torch.zeros(r,rank,device='cuda'))
-        models.append(m)
-    return models
-
-def trainable(m):
-    return [p for p in m.parameters() if p.requires_grad]
-
 def probe(models,x):
     params=[trainable(m) for m in models]
     maps=[{id(l.b):l.a for l in m.modules() if isinstance(l,Linear) and hasattr(l,'b')} for m in models]

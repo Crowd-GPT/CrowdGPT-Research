@@ -8,7 +8,7 @@
 # Crowd-v1 benchmarks
 ![Image](https://raw.githubusercontent.com/Crowd-GPT/CrowdGPT-Research/refs/heads/main/images/benchv1.png)
 
-#
+# Convergence research
 The current 12M pretraining study asks how many communication rounds and uploaded bytes a distributed method needs to reach a shared validation loss from random initialization. Synchronous large-batch AdamW is the common baseline for independent comparisons. DiLoCo is included in the direct comparison of training methods. Worker-count comparisons use a fixed round budget and record the tokens processed.
 
 - [Independent 12M pretraining comparisons](n2n_vs_relora/INDEPENDENT12.md)

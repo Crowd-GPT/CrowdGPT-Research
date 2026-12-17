@@ -12,10 +12,12 @@ ROUNDS = 64
 BATCH_TOKENS = 2_048
 ROUND_TOKENS = 65_536
 LARGE = (16, 16)
+MEDIUM = (4,) * 8
 SMALL = (1,) * 32
 MIXED = (16,) + (1,) * 16
 PATTERNS = {
     "large": (LARGE,),
+    "medium": (MEDIUM,),
     "small": (SMALL,),
     # Rotate the long trajectory across first-step batch slots.
     "mixed": tuple(MIXED[offset:] + MIXED[:offset] for offset in range(len(MIXED))),

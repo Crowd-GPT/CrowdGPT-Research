@@ -1,10 +1,11 @@
-# Few long, many short, and mixed DiLoCo trajectories
+# Long, medium, short, and mixed DiLoCo trajectories
 
 Each arm processes 65,536 training targets per outer round for 64 rounds, totaling 4,194,304 targets. One local AdamW step processes 2,048 targets. Delta size in this comparison refers to the number of local steps used to produce the endpoint delta. Each delta sends the same number of FP32 values.
 
 | Arm | Local steps per delta | Deltas per round | Training targets per round |
 |---|---|---:|---:|
 | Large | 2 × 16 | 2 | 65,536 |
+| Medium | 8 × 4 | 8 | 65,536 |
 | Small | 32 × 1 | 32 | 65,536 |
 | Mixed | 1 × 16 + 16 × 1 | 17 | 65,536 |
 
@@ -15,10 +16,11 @@ All arms start from the same randomly initialized, full-dense 12M GPT for each s
 | Arm | Final CE, seed 17 | Final CE, seed 42 | Mean final CE | Rounds to CE ≤ 6.50 | Total FP32 upload (GB) |
 |---|---:|---:|---:|---:|---:|
 | Large | 6.0546 | 6.0517 | **6.0531** | **12** | 6.132 |
+| Medium | 6.3755 | 6.3578 | 6.3667 | 35 | 24.529 |
 | Small | 6.6671 | 6.6850 | 6.6761 | Not reached | 98.115 |
 | Mixed | 6.1956 | 6.2475 | 6.2215 | 21 | 52.124 |
 
-Rounds to target are the first crossing of the two-seed mean curve. Large finished 0.1684 CE ahead of mixed, and mixed finished 0.4545 CE ahead of small. The final ranking was the same in both seeds. Upload figures are logical worker payloads in decimal GB and exclude downloads and network timing.
+Rounds to target are the first crossing of the two-seed mean curve. The final CE ranking in both seeds was large, mixed, medium, then small. Medium uploaded 52.9% fewer bytes than mixed over 64 rounds and reached CE 6.50 in 35 rounds versus 21 for mixed. At that target, medium had uploaded 13.414 GB and mixed had uploaded 17.103 GB. Upload figures are logical worker payloads in decimal GB and exclude downloads and network timing.
 
 ## Changing the allocation across rounds
 
@@ -44,3 +46,5 @@ Use the original FineWeb-Edu binaries and checked-in tokenizer from [PRETRAIN12.
 python n2n_vs_relora/pretrain12_delta_sizes.py \
   --data-dir /path/to/data --output-dir /path/to/results
 ```
+
+Use `--arms medium` to rerun only the eight four-step trajectories per round.

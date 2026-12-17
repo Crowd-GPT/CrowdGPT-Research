@@ -236,8 +236,9 @@ def run(args, arm, seed, workers, horizon, validation):
             if tokens % round_tokens:
                 raise ValueError(f"{name} must be a multiple of {round_tokens} tokens")
         allocations = [allocation] * (budget // round_tokens)
-    schedule_steps = len(allocations) * round_tokens / ref_tokens if variable_work else budget // ref_tokens
-    warmup_steps = 32 if args.warmup_rounds is None else args.warmup_rounds * round_tokens / ref_tokens
+    lr_round_tokens = args.round_lr_reference_tokens or round_tokens
+    schedule_steps = len(allocations) * lr_round_tokens / ref_tokens if variable_work else budget // ref_tokens
+    warmup_steps = 32 if args.warmup_rounds is None else args.warmup_rounds * lr_round_tokens / ref_tokens
     stream = data("train", budget // T)
     if arm == "full" or large_batch:
         opt = optimizer(parameters)
@@ -259,6 +260,8 @@ def run(args, arm, seed, workers, horizon, validation):
         meta["worker_steps"] = allocation
     if variable_work:
         meta["round_lr_schedule"] = True
+    if args.round_lr_reference_tokens is not None:
+        meta["round_lr_reference_tokens"] = lr_round_tokens
     log(**meta, round=0, tokens=0, val=initial, upload_bytes=0, train_seconds=0,
         max_worker_seconds=0, update_seconds=0, peak_merge_gap=0,
         modeled_profile_seconds=0 if args.node_profile else None)
@@ -287,7 +290,7 @@ def run(args, arm, seed, workers, horizon, validation):
                 start = time.perf_counter()
                 for slot, stage_start in schedule:
                     if variable_work:
-                        position = (index + 0.5) * round_tokens / ref_tokens - 0.5
+                        position = (index + 0.5) * lr_round_tokens / ref_tokens - 0.5
                     else:
                         position = (index * round_tokens + stage_start * worker_batch_tokens) / ref_tokens
                     train_step(model, parameters, opt, batches[slot], position,
@@ -369,8 +372,10 @@ def main():
     parser.add_argument("--node-profile", action="store_true", help="model compute and uplinks for 8 workers")
     parser.add_argument("--worker-steps", nargs="+", type=int, help="override each worker's local step count")
     parser.add_argument("--round-worker-steps", action="append", nargs="+", type=int,
-                        help="DiLoCo worker steps for one round, repeat to define a cycling schedule")
+                        help="steps per active DiLoCo worker (up to --workers), repeat to cycle rounds")
     parser.add_argument("--rounds", type=int, help="round budget when using --round-worker-steps")
+    parser.add_argument("--round-lr-reference-tokens", type=int,
+                        help="share one round-indexed LR schedule across explicit worker plans")
     parser.add_argument("--jobs", type=int, help="parallel runs on one GPU (default: 3 for sweeps and 256-step runs)")
     args = parser.parse_args()
     args.data_dir = args.data_dir.resolve()
@@ -400,11 +405,14 @@ def main():
         if args.node_profile or any(arm in LARGE_BATCH_ARMS or arm in ("full", "fixed_r4_dense_reset")
                                    or ARMS[arm][2] for arm in args.arms):
             parser.error("--round-worker-steps requires DiLoCo without merges or a node timing profile")
-        if len(args.workers) != 1 or any(len(row) != args.workers[0] or min(row) < 1
+        if len(args.workers) != 1 or any(len(row) > args.workers[0] or min(row) < 1
                                           for row in args.round_worker_steps):
-            parser.error("--round-worker-steps needs one positive count per worker in every round")
+            parser.error("--round-worker-steps needs up to --workers positive counts in every round")
     elif args.rounds is not None:
         parser.error("--rounds requires --round-worker-steps")
+    if args.round_lr_reference_tokens is not None:
+        if not args.round_worker_steps or args.round_lr_reference_tokens < 1:
+            parser.error("--round-lr-reference-tokens requires --round-worker-steps and a positive value")
     jobs = []
     for seed in args.seeds:
         for arm in args.arms:

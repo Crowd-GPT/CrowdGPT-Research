@@ -16,6 +16,7 @@ The current 12M pretraining study asks how many communication rounds and uploade
 - [Sparse error feedback under worker replacement](n2n_vs_relora/SPARSE_EF_CHURN12.md)
 - [MuLoCo with dense NVFP4 and delayed workers](n2n_vs_relora/MULOCO_STALE12.md)
 - [FP32, BF16 and NVFP4 replay tolerances](n2n_vs_relora/REVERIFICATION12.md)
+- [Resumable transfer and Xet on zstd-compressed artifacts](n2n_vs_relora/XET_TRANSPORT12.md)
 - [Flexible hardware matching for MuLoCo verification · design proposal](n2n_vs_relora/MULOCO_FLEX_MATCHING.md)
 - [Earlier 12M pretraining results](n2n_vs_relora/PRETRAIN12.md)
 - [3B pretraining proposal](proposal/mechuchuchu_proposal_v2.md)

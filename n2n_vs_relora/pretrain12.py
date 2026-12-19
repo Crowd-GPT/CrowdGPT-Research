@@ -17,6 +17,7 @@ from torch.nn.utils import parameters_to_vector, vector_to_parameters
 
 from pilot12 import GPT, Linear, T, Weight, data
 from fixed_a12 import setup, trainable
+from pretrain12_inner_optim import InnerOptimizer, PEAK_LR, build_inner, optimizer_matrix_flops
 
 LOCAL_SEQUENCES = 16
 REFERENCE_SEQUENCES = 32
@@ -88,7 +89,10 @@ def learning_rate(step, steps, peak_lr, warmup_steps=32):
 
 
 def train_step(model, parameters, opt, batch, step, steps, peak_lr, warmup_steps=32):
-    opt.param_groups[0]["lr"] = learning_rate(step, steps, peak_lr, warmup_steps)
+    if isinstance(opt, InnerOptimizer):
+        opt.set_lr_multiplier(learning_rate(step, steps, 1.0, warmup_steps))
+    else:
+        opt.param_groups[0]["lr"] = learning_rate(step, steps, peak_lr, warmup_steps)
     opt.zero_grad(set_to_none=True)
     with torch.autocast("cuda", dtype=torch.bfloat16):
         loss = model(batch)
@@ -215,6 +219,10 @@ def run(args, arm, seed, workers, horizon, validation):
     del base
     parameters = trainable(model)
     total_trainable = sum(p.numel() for p in parameters)
+    inner_name = args.inner_optimizer
+    if inner_name:
+        hidden_matrices = [module.w for module in model.modules() if isinstance(module, Linear)]
+        matrix_flops = optimizer_matrix_flops(inner_name, hidden_matrices)
     ref_tokens = REFERENCE_SEQUENCES * T
     logical_workers = workers if arm != "full" else 1
     worker_batch_tokens = args.worker_batch_tokens if arm != "full" else ref_tokens
@@ -236,8 +244,9 @@ def run(args, arm, seed, workers, horizon, validation):
             if tokens % round_tokens:
                 raise ValueError(f"{name} must be a multiple of {round_tokens} tokens")
         allocations = [allocation] * (budget // round_tokens)
-    schedule_steps = len(allocations) * round_tokens / ref_tokens if variable_work else budget // ref_tokens
-    warmup_steps = 32 if args.warmup_rounds is None else args.warmup_rounds * round_tokens / ref_tokens
+    lr_round_tokens = args.round_lr_reference_tokens or round_tokens
+    schedule_steps = len(allocations) * lr_round_tokens / ref_tokens if variable_work else budget // ref_tokens
+    warmup_steps = 32 if args.warmup_rounds is None else args.warmup_rounds * lr_round_tokens / ref_tokens
     stream = data("train", budget // T)
     if arm == "full" or large_batch:
         opt = optimizer(parameters)
@@ -248,7 +257,8 @@ def run(args, arm, seed, workers, horizon, validation):
     upload_bytes = 0
     peak_merge_gap = 0.0
     meta = dict(arm=arm, seed=seed, workers=logical_workers, horizon=horizon, codec=args.codec,
-                trainable=total_trainable, initial=initial, peak_lr=args.lr, budget=budget,
+                trainable=total_trainable, initial=initial,
+                peak_lr=PEAK_LR[inner_name] if inner_name else args.lr, budget=budget,
                 merge_tokens=args.merge_tokens if merge else None, concurrent_jobs=args.jobs)
     meta.update(worker_batch_tokens=worker_batch_tokens, warmup_rounds=args.warmup_rounds,
                 backbone_basis_rank=args.backbone_basis_rank,
@@ -259,9 +269,15 @@ def run(args, arm, seed, workers, horizon, validation):
         meta["worker_steps"] = allocation
     if variable_work:
         meta["round_lr_schedule"] = True
+    if args.round_lr_reference_tokens is not None:
+        meta["round_lr_reference_tokens"] = lr_round_tokens
+    compute_fields = {}
+    if inner_name:
+        meta["inner_optimizer"] = inner_name
+        compute_fields = dict(local_steps=0, nominal_model_flops=0, optimizer_matrix_flops=0)
     log(**meta, round=0, tokens=0, val=initial, upload_bytes=0, train_seconds=0,
         max_worker_seconds=0, update_seconds=0, peak_merge_gap=0,
-        modeled_profile_seconds=0 if args.node_profile else None)
+        modeled_profile_seconds=0 if args.node_profile else None, **compute_fields)
     for index, (group, allocation, schedules, tokens) in enumerate(
         round_work(stream, allocations, worker_batch_tokens // T)
     ):
@@ -282,12 +298,13 @@ def run(args, arm, seed, workers, horizon, validation):
             for worker, schedule in enumerate(schedules):
                 # Clone so local optimizer updates never mutate the canonical round parent.
                 vector_to_parameters(parent.clone(), parameters)
-                opt = optimizer(parameters)
+                opt = (build_inner(inner_name, parameters, hidden_matrices)
+                       if inner_name else optimizer(parameters))
                 torch.cuda.synchronize()
                 start = time.perf_counter()
                 for slot, stage_start in schedule:
                     if variable_work:
-                        position = (index + 0.5) * round_tokens / ref_tokens - 0.5
+                        position = (index + 0.5) * lr_round_tokens / ref_tokens - 0.5
                     else:
                         position = (index * round_tokens + stage_start * worker_batch_tokens) / ref_tokens
                     train_step(model, parameters, opt, batches[slot], position,
@@ -334,11 +351,19 @@ def run(args, arm, seed, workers, horizon, validation):
                 peak_merge_gap = max(peak_merge_gap, gap)
         if variable_work or tokens % eval_tokens == 0 or tokens == budget:
             loss = evaluate(model, validation)
+            if inner_name:
+                local_steps = tokens // worker_batch_tokens
+                compute_fields = dict(
+                    local_steps=local_steps,
+                    nominal_model_flops=6 * total_trainable * tokens,
+                    optimizer_matrix_flops=matrix_flops * local_steps,
+                )
             round_fields = {"round_worker_steps": allocation} if variable_work else {}
             log(**meta, round=index + 1, tokens=tokens, val=loss, upload_bytes=upload_bytes,
                 train_seconds=train_seconds, max_worker_seconds=max_worker_seconds,
                 update_seconds=update_seconds, peak_merge_gap=peak_merge_gap,
-                modeled_profile_seconds=modeled_profile_seconds if args.node_profile else None, **round_fields)
+                modeled_profile_seconds=modeled_profile_seconds if args.node_profile else None,
+                **round_fields, **compute_fields)
 
 
 def run_job(args, arm, seed, workers, horizon):
@@ -365,14 +390,20 @@ def main():
                         help="0 and explicit round allocations evaluate every round")
     parser.add_argument("--merge-tokens", type=int, default=1_048_576)
     parser.add_argument("--lr", type=float, default=0.001)
+    parser.add_argument("--inner-optimizer", choices=PEAK_LR,
+                        help="use a fixed optimizer-specific LR for the full-dense DiLoCo sweep")
     parser.add_argument("--codec", choices=(*QUANTIZED_FORMATS, "fp32"), default="int8")
     parser.add_argument("--node-profile", action="store_true", help="model compute and uplinks for 8 workers")
     parser.add_argument("--worker-steps", nargs="+", type=int, help="override each worker's local step count")
     parser.add_argument("--round-worker-steps", action="append", nargs="+", type=int,
-                        help="DiLoCo worker steps for one round, repeat to define a cycling schedule")
+                        help="steps per active DiLoCo worker (up to --workers), repeat to cycle rounds")
     parser.add_argument("--rounds", type=int, help="round budget when using --round-worker-steps")
+    parser.add_argument("--round-lr-reference-tokens", type=int,
+                        help="share one round-indexed LR schedule across explicit worker plans")
     parser.add_argument("--jobs", type=int, help="parallel runs on one GPU (default: 3 for sweeps and 256-step runs)")
     args = parser.parse_args()
+    if args.inner_optimizer and (args.arms != ["full_diloco"] or args.lr != 0.001):
+        parser.error("--inner-optimizer requires --arms full_diloco and sets its own peak LR")
     args.data_dir = args.data_dir.resolve()
     if args.jobs is None:
         args.jobs = 3 if len(args.workers) > 1 or args.horizon >= 256 else 1
@@ -400,11 +431,14 @@ def main():
         if args.node_profile or any(arm in LARGE_BATCH_ARMS or arm in ("full", "fixed_r4_dense_reset")
                                    or ARMS[arm][2] for arm in args.arms):
             parser.error("--round-worker-steps requires DiLoCo without merges or a node timing profile")
-        if len(args.workers) != 1 or any(len(row) != args.workers[0] or min(row) < 1
+        if len(args.workers) != 1 or any(len(row) > args.workers[0] or min(row) < 1
                                           for row in args.round_worker_steps):
-            parser.error("--round-worker-steps needs one positive count per worker in every round")
+            parser.error("--round-worker-steps needs up to --workers positive counts in every round")
     elif args.rounds is not None:
         parser.error("--rounds requires --round-worker-steps")
+    if args.round_lr_reference_tokens is not None:
+        if not args.round_worker_steps or args.round_lr_reference_tokens < 1:
+            parser.error("--round-lr-reference-tokens requires --round-worker-steps and a positive value")
     jobs = []
     for seed in args.seeds:
         for arm in args.arms:

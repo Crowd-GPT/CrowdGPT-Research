@@ -45,24 +45,29 @@ class Linear(Weight):
         return w if x is None else F.linear(x,w,self.bias)
 
 class Block(nn.Module):
-    def __init__(self):
+    def __init__(self, width=D, heads=6):
         super().__init__()
-        self.a,self.b=nn.LayerNorm(D),nn.LayerNorm(D)
-        self.qkv=Linear(D,3*D)
-        self.out=Linear(D,D)
-        self.up=Linear(D,3*D)
-        self.down=Linear(3*D,D)
+        self.heads = heads
+        self.head_width = width // heads
+        self.a,self.b=nn.LayerNorm(width),nn.LayerNorm(width)
+        self.qkv=Linear(width,3*width)
+        self.out=Linear(width,width)
+        self.up=Linear(width,3*width)
+        self.down=Linear(3*width,width)
     def forward(self,x):
-        q,k,v=self.qkv(self.a(x)).view(len(x),T,3,6,64).permute(2,0,3,1,4).unbind()
+        qkv = self.qkv(self.a(x)).view(len(x), T, 3, self.heads, self.head_width)
+        q,k,v=qkv.permute(2,0,3,1,4).unbind()
         x=x+self.out(F.scaled_dot_product_attention(q,k,v,is_causal=True).transpose(1,2).reshape_as(x))
         return x+self.down(F.gelu(self.up(self.b(x))))
 
 class GPT(nn.Module):
-    def __init__(self):
+    def __init__(self, width=D, layers=7, heads=6):
         super().__init__()
-        self.token=Weight(4096,D)
-        self.pos=Weight(T,D)
-        self.blocks=nn.Sequential(*(Block() for _ in range(7)),nn.LayerNorm(D))
+        if width % heads:
+            raise ValueError("The model width must be divisible by the number of attention heads")
+        self.token=Weight(4096,width)
+        self.pos=Weight(T,width)
+        self.blocks=nn.Sequential(*(Block(width, heads) for _ in range(layers)),nn.LayerNorm(width))
     def forward(self,x):
         w=self.token()
         h=self.blocks(F.embedding(x[:,:-1],w)+self.pos())

@@ -21,6 +21,7 @@ The current 12M pretraining study asks how many communication rounds and uploade
 - [Flexible hardware matching for MuLoCo verification · design proposal](n2n_vs_relora/MULOCO_FLEX_MATCHING.md)
 - [Earlier 12M pretraining results](n2n_vs_relora/PRETRAIN12.md)
 - [3B pretraining proposal](proposal/mechuchuchu_proposal_v2.md)
+- [Volunteer Broker-GPU Verification (`broker-verify-v1`) · proposal & benchmark](proposal/broker_verify_v1/README.md)
 - [Checkpoint-based experiment archive](n2n_vs_relora/archive/checkpoint-based/README.md)
 
 

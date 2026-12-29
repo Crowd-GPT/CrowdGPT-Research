@@ -233,7 +233,9 @@ def main() -> None:
             model_size=w_warm.size,
         )
 
-    train_probe_wins = [shard_trainer[i] for i in (15, 45, 75, 115)]
+    # Pick 4 stratified probe indices strictly inside the 64 windows (32 opt-steps x bs=2)
+    # actually trained by the 32-step trainer so all 4 are genuine trained windows.
+    train_probe_wins = [shard_trainer[i] for i in (5, 19, 37, 57)]
 
     set_flat_params(model, w_warm)
     base_ho = client_bv.eval_windows_losses(model, heldout_wins, seq_len, ua=False, ad=torch.float32)
